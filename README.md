@@ -8,12 +8,25 @@
 [![Status](https://img.shields.io/badge/status-unofficial%20PoC-red.svg)](#disclaimer)
 [![Tests](https://img.shields.io/badge/tests-9%20smoke%20✓-success.svg)](#tests)
 
-A Python/FastAPI wrapper that re-presents the public data of the [Faculté des Sciences Ain Chock](https://fsac.ac.ma) (`fsac.ac.ma` → `fsac.univh2c.ma`) through a clean, modern, self-hosted interface — live announcements, department pages, statistics, and attachments, fetched on demand and cached politely.
+A Python/FastAPI wrapper that re-presents the public data of the [Faculté des Sciences Ain Chock](https://fsac.ac.ma) (`fsac.ac.ma` → `fsac.univh2c.ma`) in Casablanca, Morocco through a clean, modern, self-hosted interface — live announcements, department pages, statistics, and attachments, fetched on demand and cached politely.
 
 ```
   fsac.univh2c.ma  ──WS.php JSON──►  FastAPI wrapper  ──►  http://127.0.0.1:8000
   (upstream source)                  (this project)         (your browser)
 ```
+
+---
+
+## Results and proof
+
+- **Live data works end to end** — announcements, events, actualités and recruitments are fetched from the upstream `WS.php` JSON API with a 60-second TTL cache.
+- **Nine end-to-end smoke tests** cover health, feed shape, article detail with attachments, homepage stats, menu navigation, TTL cache, proxy allowlist security, and static page index/detail.
+- **Full article drawer** renders every attachment (PDF lists, notices, timetables) with one-click download and an "open on fsac.ac.ma" link back to the official page.
+- **Static faculty pages** — Présentation, Départements, Formations, Recherche and Espace étudiant — are parsed from the site's own `static_pages/*.json` into structured HTML.
+- **Safe media proxy** — upstream images and attachments are served through an allowlisted proxy that rejects foreign hosts (covered by a dedicated test).
+- **Zero tracking, zero cookies** — a localhost-only academic UI, responsive down to mobile, with an institutional blue theme and Source Serif / Source Sans typography.
+
+> Screenshots of the home, news and article views are in [Screenshots](#screenshots) below.
 
 ---
 
@@ -237,6 +250,18 @@ Logo and content © Faculté des Sciences Ain Chock / Université Hassan II de C
   url = {https://github.com/Exo-del/fsac-wrapper}
 }
 ```
+
+---
+
+## Contributing
+
+Contributions are welcome — bug reports, upstream-quirk fixes, UI improvements and documentation
+corrections. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request, and
+follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+- **Issues:** https://github.com/Exo-del/fsac-wrapper/issues
+- **Author:** Mohamed Alouhmy — <https://exo-del.github.io/>
+- **More projects:** [SeedBrain-CRS](https://github.com/Exo-del/SeedBrain-CRS) · [portfolio](https://exo-del.github.io/)
 
 ---
 
